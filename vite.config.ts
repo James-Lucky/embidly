@@ -1,18 +1,16 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig, loadEnv } from 'vite'
+import { createServer, defineConfig } from 'vite'
 import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  const apiKey = env.VITE_GEMINI_API_KEY || env.GEMINI_API_KEY || ''
-
   if (mode === 'lib') {
     return {
+      publicDir: false,
       plugins: [react()],
       build: {
-        outDir: 'dist',
-        emptyOutDir: false,
+        outDir: 'dist-lib',
+        emptyOutDir: true,
         lib: {
           entry: path.resolve(import.meta.dirname, 'src/lib.ts'),
           name: 'Embidly',
@@ -28,6 +26,7 @@ export default defineConfig(({ mode }) => {
           ],
           output: {
             banner: '"use client";\n',
+            exports: 'named',
             globals: {
               react: 'React',
               'react-dom': 'ReactDOM',
@@ -45,10 +44,28 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [react()],
-    define: {
-      'import.meta.env.VITE_GEMINI_API_KEY': JSON.stringify(apiKey),
-      'process.env.GEMINI_API_KEY': JSON.stringify(apiKey),
-    },
+    plugins: [
+      react(),
+      {
+        name: 'prerender-landing-page',
+        apply: 'build',
+        async transformIndexHtml(html) {
+          // Use the same components for static search results and the interactive page.
+          const renderer = await createServer({
+            mode,
+            configFile: false,
+            appType: 'custom',
+            server: { middlewareMode: true, hmr: false, watch: null },
+            optimizeDeps: { noDiscovery: true },
+          })
+          try {
+            const { prerender } = await renderer.ssrLoadModule('/src/prerender.tsx')
+            return prerender(html)
+          } finally {
+            await renderer.close()
+          }
+        },
+      },
+    ],
   }
 })

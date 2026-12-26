@@ -1,98 +1,175 @@
-# Embidly 💬
+# Embidly
 
-> **Drop-in WhatsApp-style floating AI ChatBot for any website or web app.**  
-> Powered by **Mistral AI**, **Google Gemini**, or **OpenAI**.
+Drop-in floating AI chat widget for React, Vite, Next.js, and Create React App. Connect directly to **Mistral AI**, **Google Gemini**, or **OpenAI** during prototyping, or proxy securely through your own backend endpoint in production.
+
+- React 18 & 19 compatible (`peerDependencies`)
+- Light & dark themes (`theme="light" | "dark"`)
+- Direct API key mode or backend proxy mode (`endpoint="/api/chat"`, JSON & SSE streaming)
+- Scoped CSS (`.chatbot-*`) with no external runtime dependencies
+- TypeScript definitions included
 
 ---
 
-## ⚡ Quick Start
-
-Run either command in your project terminal (React, Next.js, or Vite):
+## Install
 
 ```bash
-npm i embidly
-npm i embidly@latest
+npm install embidly
 ```
 
+Or run the interactive scaffolder anytime:
 
-*(or `npx embidly`)*
+```bash
+npx embidly
+```
 
-✨ **That's it!** The command will automatically add:
-1. `components/EmbidlyChat.tsx` (the floating WhatsApp-style AI widget)
-2. `data/embidlyContext.ts` (template file for your business context & FAQs)
-3. `.env.local` (with API key placeholders)
+Use `--force` to overwrite previously scaffolded files:
 
-### Step 1: Add your API Key in `.env.local` (or `.env`)
+```bash
+npx embidly --force
+```
 
-Add **any one** of your favorite AI keys:
+The CLI detects your framework (**Next.js**, **Vite**, or **Create React App**), TypeScript vs. JavaScript, and whether your project uses a `src/` folder. It safely creates:
+
+1. `components/EmbidlyChat.(tsx|jsx)` — wrapper around `<ChatBot />`
+2. `data/embidlyContext.(ts|js)` — business knowledge & prompt template
+3. `.env.local` — commented API key template (only if no `.env` or `.env.local` exists)
+
+Existing files are never overwritten unless `--force` is passed.
+
+---
+
+## Usage
+
+### Option 1: Direct Provider Key (Vite)
+
+Add one key to `.env.local`:
 
 ```env
-# 1. Mistral AI (Recommended):
-NEXT_PUBLIC_MISTRAL_API_KEY=your_mistral_api_key_here
-
-# 2. Google Gemini:
-NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key_here
-
-# 3. OpenAI:
-NEXT_PUBLIC_OPENAI_API_KEY=your_openai_api_key_here
+VITE_GEMINI_API_KEY=your_gemini_api_key
+# or VITE_MISTRAL_API_KEY=...
+# or VITE_OPENAI_API_KEY=...
 ```
 
-### Step 2: Use in your page
-
 ```tsx
-"use client";
-
-import { useState } from "react";
 import { ChatBot } from "embidly";
 import "embidly/style.css";
-import myBusinessContext from "../data/embidlyContext";
+import myBusinessContext from "./data/embidlyContext";
 
-export default function MyPage() {
+export default function App() {
   return (
-    <div>
-      <h1>My Awesome Website</h1>
-
-      {/* WhatsApp-style floating AI ChatBot */}
-      <ChatBot
-        context={myBusinessContext}
-        title="Support AI"
-        subtitle="Online & ready to help"
-        position="bottom-right"
-        suggestions={[
-          "What services do you offer?",
-          "How can I contact support?",
-          "Tell me more about your company",
-        ]}
-      />
-    </div>
+    <ChatBot
+      apiKey={import.meta.env.VITE_GEMINI_API_KEY}
+      context={myBusinessContext}
+      title="Support AI"
+      subtitle="Online & ready to help"
+      theme="light"
+      position="bottom-right"
+      suggestions={[
+        "What services do you offer?",
+        "How can I contact support?",
+      ]}
+    />
   );
 }
 ```
 
+### Option 2: Direct Provider Key (Next.js App Router)
+
+Add one key to `.env.local`:
+
+```env
+NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
+# or NEXT_PUBLIC_MISTRAL_API_KEY=...
+# or NEXT_PUBLIC_OPENAI_API_KEY=...
+```
+
+```tsx
+"use client";
+
+import { ChatBot } from "embidly";
+import "embidly/style.css";
+import myBusinessContext from "../data/embidlyContext";
+
+export default function EmbidlyChat() {
+  return (
+    <ChatBot
+      apiKey={process.env.NEXT_PUBLIC_GEMINI_API_KEY}
+      context={myBusinessContext}
+      title="Support AI"
+      subtitle="Online & ready to help"
+    />
+  );
+}
+```
+
+### Option 3: Backend Proxy Endpoint (Recommended for Production)
+
+Keep your API key private on your server by pointing Embidly at your own `POST` route:
+
+```tsx
+import { ChatBot } from "embidly";
+import "embidly/style.css";
+
+export default function SupportWidget() {
+  return (
+    <ChatBot
+      endpoint="/api/chat"
+      title="Support AI"
+      subtitle="Connected via backend proxy"
+    />
+  );
+}
+```
+
+Embidly sends:
+
+```json
+{
+  "message": "User question",
+  "context": "Your system context string",
+  "history": [{ "role": "user", "text": "..." }, { "role": "assistant", "text": "..." }]
+}
+```
+
+Your endpoint may respond with either:
+
+- **JSON:** `{ "reply": "Assistant answer" }` (also accepts `text`, `message`, or `content`)
+- **SSE Stream (`text/event-stream`):** `data: {"text":"chunk"}\n\n` followed by `data: {"done":true}\n\n`
+
+Default import is also supported:
+
+```tsx
+import ChatBot from "embidly";
+import "embidly/style.css";
+```
+
 ---
 
-## ⚙️ Props & Configuration
+## Props
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `logo` | `string` | `undefined` | Image URL or path used for **both** outside floating button & inside header avatar |
-| `avatar` | `string \| ReactNode` | `"AI"` | Custom inside header avatar (image URL, text badge, or JSX) |
-| `triggerIcon` | `string \| ReactNode` | Chat bubble SVG | Custom outside floating trigger icon (image URL or JSX) |
-| `greeting` | `string` | `"Hello! How can I help you today?..."` | Initial welcome message shown inside the chat |
-| `placeholder` | `string` | `"Ask anything..."` | Input box placeholder text |
-| `title` | `string` | `"Support AI"` | Header title |
-| `subtitle` | `string` | `"Online & ready to help"` | Header subtitle |
-| `apiKey` | `string` | Auto from env | Custom API key (supports Mistral `mstrl_...`, OpenAI `sk-...`, or Gemini) |
-| `context` | `string` | Default context | Custom business knowledge or website instructions |
-| `position` | `"bottom-right" \| "bottom-left"` | `"bottom-right"` | Floating button position |
-| `showBranding` | `boolean` | `true` | Show or hide the subtle "Powered by Embidly" watermark under the input |
-| `brandingText` | `string` | `"Powered by Embidly"` | Custom branding text below chat input |
-| `suggestions` | `string[]` | Default chips | Quick prompt buttons |
-| `isOpen` | `boolean` | Uncontrolled | Controlled open state |
-| `setIsOpen` | `(open: boolean) => void` | Uncontrolled | Controlled open state handler |
+| --- | --- | --- | --- |
+| `apiKey` | `string` | `undefined` | API key for Mistral, Gemini, or OpenAI (auto-detected by prefix when `provider="auto"`). |
+| `endpoint` | `string` | `undefined` | Optional backend `POST` URL (JSON or SSE). Takes precedence over `apiKey`. |
+| `provider` | `"auto" \| "mistral" \| "gemini" \| "openai"` | `"auto"` | Explicitly choose the AI provider. |
+| `context` | `string` | Default Embidly context | System prompt containing your business knowledge and guardrails. |
+| `title` | `string` | `"Support AI"` | Header title text. |
+| `subtitle` | `string` | `"Online & ready to help"` | Header subtitle text. |
+| `greeting` | `string` | Welcome text | First assistant message shown when chat opens. |
+| `placeholder` | `string` | `"Ask anything..."` | Input field placeholder. |
+| `logo` | `string` | `undefined` | Image URL or data URI used for both trigger button and header avatar. |
+| `avatar` | `ReactNode \| string` | Flot Chat message icon | Custom header avatar (image URL, text badge, or JSX). |
+| `triggerIcon` | `ReactNode \| string` | Flot Chat message icon | Custom floating trigger icon. |
+| `suggestions` | `string[]` | Default chips | Quick prompt buttons displayed before the first exchange. |
+| `position` | `"bottom-right" \| "bottom-left"` | `"bottom-right"` | Corner where the floating widget sits. |
+| `theme` | `"light" \| "dark"` | `"light"` | Light or dark visual theme. |
+| `showBranding` | `boolean` | `true` | Toggle the footer attribution line. |
+| `brandingText` | `string` | `"Powered by Embidly"` | Custom footer attribution text. |
+| `isOpen` | `boolean` | Uncontrolled | Controlled open state. |
+| `setIsOpen` | `(open: boolean) => void` | Uncontrolled | Handler for controlled open state. |
 
 ---
 
-## 📄 License
+## License
 
-Apache-2.0 © lucky
+Apache-2.0

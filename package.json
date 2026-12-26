@@ -1,38 +1,48 @@
 {
   "name": "embidly",
-  "version": "1.1.2",
+  "version": "1.1.4",
   "type": "module",
   "description": "Drop-in WhatsApp-style floating AI ChatBot for websites powered by Google Gemini",
-  "main": "./dist/embidly.umd.cjs",
-  "module": "./dist/embidly.js",
-  "types": "./dist/lib.d.ts",
+  "main": "./dist-lib/embidly.umd.cjs",
+  "module": "./dist-lib/embidly.js",
+  "types": "./dist-lib/lib.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "bin": {
     "embidly": "./bin/cli.js"
   },
   "files": [
-    "dist",
+    "dist-lib",
     "bin",
     "README.md"
   ],
   "exports": {
     ".": {
-      "types": "./dist/lib.d.ts",
-      "import": "./dist/embidly.js",
-      "require": "./dist/embidly.umd.cjs"
+      "types": "./dist-lib/lib.d.ts",
+      "import": "./dist-lib/embidly.js",
+      "require": "./dist-lib/embidly.umd.cjs"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist-lib/style.css",
+    "./dist/style.css": "./dist-lib/style.css",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --mode lib && node -e \"require('fs').copyFileSync('src/lib.d.ts', 'dist/lib.d.ts')\"",
-    "prepublishOnly": "npm run build",
-    "postinstall": "node bin/cli.js",
+    "build:app": "tsc -b && vite build",
+    "build:lib": "vite build --mode lib && node -e \"const fs = require('fs'); fs.mkdirSync('dist-lib', { recursive: true }); fs.copyFileSync('src/lib.d.ts', 'dist-lib/lib.d.ts');\"",
+    "build": "npm run build:app && npm run build:lib",
+    "prepublishOnly": "tsc -b && npm run build:lib",
+    "postinstall": "node bin/cli.js --postinstall",
     "lint": "eslint .",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -50,6 +60,9 @@
     "eslint-plugin-react-refresh": "^0.5.6",
     "express": "^5.2.1",
     "globals": "^17.12.0",
+    "gsap": "^3.15.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.69.0",
     "vite": "^8.3.0"

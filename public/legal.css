@@ -1,0 +1,48 @@
+@font-face {
+  font-family: Poppins;
+  src: url("/fonts/poppins-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Poppins;
+  src: url("/fonts/poppins-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+body {
+  margin: auto;
+  width: min(1080px, 90%);
+  color: #48394f;
+  background: #fdfbf9;
+  font: 400 1rem/1.75 Poppins, "Segoe UI", system-ui, sans-serif;
+}
+header, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 24px 0;
+  font-size: .875rem;
+}
+header { border-bottom: 1px solid #e3dfe5; }
+footer { border-top: 1px solid #e3dfe5; padding-bottom: 44px; }
+a { color: #673284; text-underline-offset: .2em; }
+a:hover { color: #311a3d; }
+a:focus-visible { outline: 3px solid #995dc6; outline-offset: 4px; }
+.brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: clamp(1.125rem, 3vw, 1.45rem);
+  text-decoration: none;
+  letter-spacing: -.05em;
+}
+main { max-width: 720px; margin: clamp(48px, 7vw, 100px) auto; }
+h1, h2, strong, .brand { font-weight: 600; color: #261b2b; }
+h1, h2 { line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.7rem); margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.6rem); margin: 2.5rem 0 .75rem; }
+p { margin: .8em 0; }
+.date { font-size: .9rem; color: #6d5e73; margin: 14px 0 42px; }

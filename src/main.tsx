@@ -1,10 +1,13 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import Hero from './components/landing/Hero'
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import "./index.css";
+import LandingPage from "./components/landing/LandingPage";
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Hero />
-  </StrictMode>,
-)
+const root = document.getElementById("root")!;
+const page = <StrictMode><LandingPage /></StrictMode>;
+
+if (root.hasChildNodes()) {
+  hydrateRoot(root, page);
+} else {
+  createRoot(root).render(page);
+}
