@@ -4,6 +4,11 @@ export const GITHUB_URL = repository.url.replace(/^git\+/, "").replace(/\.git$/,
 export const GITHUB_ISSUES_URL = GITHUB_URL + "/issues";
 export const NPM_URL = "https://www.npmjs.com/package/flotchat";
 export const AUTHOR_URL = "https://luckya.vercel.app/";
+// Hide the tip link until a public creator profile is configured.
+const coffeeProfile = import.meta.env.VITE_BUY_ME_A_COFFEE_URL?.trim();
+export const COFFEE_URL = /^https:\/\/(?:www\.)?buymeacoffee\.com\/[a-z0-9_-]+\/?$/i.test(coffeeProfile ?? "")
+  ? coffeeProfile
+  : undefined;
 export const DOCS_URL = GITHUB_URL + "#readme";
 export const INSTALL = "npm install flotchat";
 

@@ -38,7 +38,10 @@
     "prepublishOnly": "tsc -b && npm run build:lib",
     "postinstall": "node bin/cli.js --postinstall",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start:site": "node server/start.mjs",
+    "admin:login": "node server/login.mjs",
+    "test:admin": "node --test server/analytics.test.mjs"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",

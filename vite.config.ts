@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { createServer, defineConfig } from 'vite'
 import path from 'path'
+import { analyticsPlugin } from './server/plugin.mjs'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -44,8 +45,15 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    server: {
+      fs: {
+        deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.flotchat-private/**', '**/*.sqlite*'],
+      },
+      watch: { ignored: ['**/.flotchat-private/**', '**/*.sqlite*'] },
+    },
     plugins: [
       react(),
+      analyticsPlugin(),
       {
         name: 'prerender-landing-page',
         apply: 'build',

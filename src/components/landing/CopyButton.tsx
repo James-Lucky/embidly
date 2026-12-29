@@ -1,3 +1,4 @@
+import { track } from "../../siteAnalytics";
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icons";
 
@@ -28,6 +29,7 @@ export default function CopyButton({ text, command = false }: { text: string; co
         if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
       }
     }
+    if (success) track(command ? "install" : "code");
     setStatus(success ? "Copied" : "Copy failed");
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setStatus(""), 2000);

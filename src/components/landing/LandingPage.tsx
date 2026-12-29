@@ -5,13 +5,24 @@ import IntegrationSection from "./IntegrationSection";
 import PlaygroundSection from "./PlaygroundSection";
 import SupportDialog from "./SupportDialog";
 import Icon from "./Icons";
-import { AUTHOR_URL, DOCS_URL, FAQ_ITEMS, GITHUB_ISSUES_URL, GITHUB_URL, NPM_URL } from "./landingData";
+import { AUTHOR_URL, COFFEE_URL, DOCS_URL, FAQ_ITEMS, GITHUB_ISSUES_URL, GITHUB_URL, NPM_URL } from "./landingData";
 import "./LandingPage.css";
 
 function Brand() {
   return <a className="brand" href="#home" aria-label="Flotchat home">
     <FlotMark onDark />Flotchat
   </a>;
+}
+
+function CoffeeLink() {
+  if (!COFFEE_URL) return null;
+  return (
+    <a className="coffee-link" href={COFFEE_URL} target="_blank" rel="noopener noreferrer"
+      aria-label="Buy me a coffee" title="Buy me a coffee">
+      <Icon name="coffee" size={19} />
+      <span>Buy me a coffee</span>
+    </a>
+  );
 }
 
 function Navigation() {
@@ -58,6 +69,7 @@ function Navigation() {
           <a href="#integration">Setup</a>
           <a href="#playground">Playground</a>
           <a href="#faq">FAQ</a>
+          <CoffeeLink />
           <a className="mobile-github" href={GITHUB_URL} target="_blank" rel="noreferrer"
             aria-label="Flotchat on GitHub"><Icon name="github" size={22} /></a>
         </nav>
@@ -65,6 +77,7 @@ function Navigation() {
         <div className="nav-actions">
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="Flotchat on GitHub"
             title="GitHub" className="icon-button"><Icon name="github" size={22} /></a>
+          <CoffeeLink />
           <SupportDialog />
         </div>
       </div>
@@ -104,6 +117,7 @@ export default function LandingPage() {
             <div className="footer-intro">
               <Brand />
               <p>A floating chat widget for React, powered by your own API.</p>
+              <CoffeeLink />
             </div>
             <nav aria-label="Product">
               <h2>Product</h2>

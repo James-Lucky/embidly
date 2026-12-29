@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Flotchat Admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/ui.css">
+  <script src="/admin/ui.js" defer></script>
+</head>
+<body>
+  <section id="login" hidden>
+    <form id="authorize">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36">Flotchat</a>
+      <h1>Admin sign in</h1>
+      <div id="regular-instructions">
+        <p>Run this command in the Flotchat project on your server to get a one-time code.</p>
+        <code>npm run admin:login</code>
+      </div>
+      <div id="test-instructions" hidden>
+        <span class="pill warn">Local testing</span>
+        <p>Enter any number, such as 1234, and press Enter to open your dashboard.</p>
+        <br>
+      </div>
+      <label for="code">One-time code</label>
+      <input id="code" type="password" autocomplete="one-time-code" required maxlength="64" spellcheck="false">
+      <small id="code-expiry">Your code expires in 10 minutes.</small>
+      <button class="primary">Sign in to dashboard</button>
+      <p id="error" role="alert"></p>
+    </form>
+  </section>
+  <div id="workspace" hidden>
+    <aside>
+      <div class="identity">
+        <a class="brand" href="#overview"><img src="/favicon.svg" alt="" width="35" height="35">Flotchat</a>
+        <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="navigation" data-icon="menu"></button>
+      </div>
+      <div id="navigation">
+        <div class="eyebrow">Workspace</div>
+        <nav aria-label="Dashboard"></nav>
+        <div class="account">
+          <a href="/" target="_blank" rel="noopener" data-icon="external">Visit website</a>
+          <button id="logout" data-icon="logout">Sign out</button>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div><h1 id="title">Overview</h1><p id="subtitle"></p></div>
+        <div class="toolbar">
+          <label class="select" data-icon="calendar">
+            <select id="days" aria-label="Date range">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+          </label>
+          <button id="refresh" data-icon="refresh" title="Refresh data" aria-label="Refresh data"></button>
+          <button id="download" class="primary" data-icon="download">Export CSV</button>
+        </div>
+      </header>
+      <div id="notice" role="status"></div>
+      <div id="view"></div>
+      <footer><span id="updated"></span><a href="#connections">Data sources</a></footer>
+    </main>
+  </div>
+  <p id="loading" role="status">Loading Flotchat…</p>
+</body>
+</html>

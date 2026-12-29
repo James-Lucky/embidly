@@ -1,3 +1,4 @@
+import { track } from "../../siteAnalytics";
 import { useState } from "react";
 import CodeBlock from "./CodeBlock";
 import Icon from "./Icons";
@@ -70,7 +71,10 @@ export default function Flotchat() {
         <div className="switcher" role="group" aria-label="Choose a framework">
           {(Object.keys(frameworks) as (keyof typeof frameworks)[]).map((name) => (
             <button type="button" key={name} aria-pressed={name === framework} aria-controls="setup-steps"
-              onClick={() => setFramework(name)}>{name}</button>
+              onClick={() => {
+                setFramework(name);
+                track(name === "Vite" ? "vite" : name === "Next.js" ? "next" : "cra");
+              }}>{name}</button>
           ))}
         </div>
         <ol className="examples" id="setup-steps" aria-label={`${framework} setup steps`}>

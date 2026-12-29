@@ -45,3 +45,7 @@ Thumbs.db
 
 # TypeScript cache
 *.tsbuildinfo
+
+# Local admin credentials and analytics
+.flotchat-private/
+*.sqlite*

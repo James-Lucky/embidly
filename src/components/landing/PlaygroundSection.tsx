@@ -1,3 +1,4 @@
+import { track } from "../../siteAnalytics";
 import { useEffect, useRef, useState } from "react";
 import ChatBot from "../chatbot/ChatBot";
 import ChatBotUI from "../chatbot/ChatBotUI";
@@ -72,6 +73,7 @@ export default function PlaygroundSection() {
   async function send(override?: string) {
     const text = (override ?? input).trim();
     if (!text || loading) return;
+    track("message");
     setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: "user", text }]);
     if (!override) setInput("");
     setLoading(true);
