@@ -5,4 +5,4 @@ export { default as ChatBotUI } from "./components/chatbot/ChatBotUI";
 export type { ChatBotProps } from "./components/chatbot/ChatBot";
 export type { ChatBotUIProps } from "./components/chatbot/ChatBotUI";
 export type { Message } from "./types/types";
-export { embidlyContext, default as defaultEmbidlyContext } from "./data/embidlyContext";
+export { flotchatContext, default as defaultFlotchatContext } from "./data/flotchatContext";

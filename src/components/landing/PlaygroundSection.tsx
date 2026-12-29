@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import ChatBot from "../chatbot/ChatBot";
 import ChatBotUI from "../chatbot/ChatBotUI";
-import { embidlyContext } from "../../data/embidlyContext";
+import { flotchatContext } from "../../data/flotchatContext";
 import type { Message } from "../../types/types";
 import { DEMO_CONFIG, sendDemoRequest } from "./demoConfig";
 import Icon from "./Icons";
 import CodeBlock from "./CodeBlock";
 
 const suggestions = ["How do I install it?", "Can I use my own API?", "Which providers work?"];
-const greeting = "Hi! I’m the Flot Chat assistant. What would you like to know about the widget?";
+const greeting = "Hi! I’m the Flotchat assistant. What would you like to know about the widget?";
 const welcome: Message = { id: "preview-welcome", role: "assistant", text: greeting };
 
 function sampleReply(text: string) {
@@ -19,7 +19,7 @@ function sampleReply(text: string) {
     return "You can use **OpenAI**, **Google Gemini** or **Mistral AI**. For another model, connect your own endpoint.";
   }
   if (/install|react|vite|next|npm/i.test(text)) {
-    return "Run `npm install embidly`. Import `ChatBot` and `embidly/style.css`, then add the widget to your React layout.";
+    return "Run `npm install flotchat`. Import `ChatBot` and `flotchat/style.css`, then add the widget to your React layout.";
   }
   if (/logo|theme|dark|custom/i.test(text)) {
     return 'Use the `logo` prop for your own image and set `theme` to `"light"` or `"dark"`.';
@@ -30,7 +30,7 @@ function sampleReply(text: string) {
 export default function PlaygroundSection() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [position, setPosition] = useState<"bottom-left" | "bottom-right">("bottom-right");
-  const [title, setTitle] = useState("Flot Chat");
+  const [title, setTitle] = useState("Flotchat");
   const [subtitle, setSubtitle] = useState("Product support");
   const [showBranding, setShowBranding] = useState(true);
   const [open, setOpen] = useState(false);
@@ -41,10 +41,10 @@ export default function PlaygroundSection() {
   const floatingEnd = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
   const settings = {
-    title: title.trim() || "Flot Chat",
+    title: title.trim() || "Flotchat",
     subtitle: subtitle.trim() || "Product support",
     theme, position, showBranding, suggestions,
-    brandingText: "Powered by Flot Chat",
+    brandingText: "Powered by Flotchat",
   };
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export default function PlaygroundSection() {
     setLoading(true);
     try {
       const reply = DEMO_CONFIG.isLive
-        ? await sendDemoRequest(text, messages, embidlyContext)
+        ? await sendDemoRequest(text, messages, flotchatContext)
         : sampleReply(text);
       setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: "assistant", text: reply }]);
     } catch {
@@ -97,7 +97,7 @@ export default function PlaygroundSection() {
   subtitle={${JSON.stringify(settings.subtitle)}}
   theme="${theme}"
   position="${position}"${showBranding ? "" : "\n  showBranding={false}"}
-  brandingText="Powered by Flot Chat"
+  brandingText="Powered by Flotchat"
 />`;
 
   return (
@@ -120,7 +120,7 @@ export default function PlaygroundSection() {
               </div>
             </div>
             <label>Chat title
-              <input value={title} maxLength={40} placeholder="Flot Chat" onChange={(e) => setTitle(e.target.value)} />
+              <input value={title} maxLength={40} placeholder="Flotchat" onChange={(e) => setTitle(e.target.value)} />
             </label>
             <label>Subtitle
               <input value={subtitle} maxLength={56} placeholder="Product support" onChange={(e) => setSubtitle(e.target.value)} />
@@ -128,7 +128,7 @@ export default function PlaygroundSection() {
           </div>
           <label className="branding-control">
             <input type="checkbox" checked={showBranding} onChange={(e) => setShowBranding(e.target.checked)} />
-            Show “Powered by Flot Chat”
+            Show “Powered by Flotchat”
           </label>
           <button className="solid-button" type="button" onClick={() => setOpen(true)}>
             Open floating chat <Icon name="arrow" size={18} />
@@ -149,7 +149,7 @@ export default function PlaygroundSection() {
       {DEMO_CONFIG.isLive ? (
         <ChatBot {...settings} isOpen={open} setIsOpen={setOpen} greeting={greeting}
           apiKey={DEMO_CONFIG.apiKey || undefined} provider={DEMO_CONFIG.provider}
-          endpoint={DEMO_CONFIG.endpoint} context={embidlyContext} />
+          endpoint={DEMO_CONFIG.endpoint} context={flotchatContext} />
       ) : (
         <ChatBotUI {...preview} messagesEndRef={floatingEnd} isOpen={open} setIsOpen={setOpen}
           subtitle={settings.subtitle + " · Sample replies"} />

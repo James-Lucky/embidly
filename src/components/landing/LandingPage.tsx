@@ -9,8 +9,8 @@ import { AUTHOR_URL, DOCS_URL, FAQ_ITEMS, GITHUB_ISSUES_URL, GITHUB_URL, NPM_URL
 import "./LandingPage.css";
 
 function Brand() {
-  return <a className="brand" href="#home" aria-label="Flot Chat home">
-    <FlotMark onDark />Flot Chat
+  return <a className="brand" href="#home" aria-label="Flotchat home">
+    <FlotMark onDark />Flotchat
   </a>;
 }
 
@@ -59,11 +59,11 @@ function Navigation() {
           <a href="#playground">Playground</a>
           <a href="#faq">FAQ</a>
           <a className="mobile-github" href={GITHUB_URL} target="_blank" rel="noreferrer"
-            aria-label="Flot Chat on GitHub"><Icon name="github" size={22} /></a>
+            aria-label="Flotchat on GitHub"><Icon name="github" size={22} /></a>
         </nav>
         <Brand />
         <div className="nav-actions">
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="Flot Chat on GitHub"
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="Flotchat on GitHub"
             title="GitHub" className="icon-button"><Icon name="github" size={22} /></a>
           <SupportDialog />
         </div>
@@ -125,7 +125,7 @@ export default function LandingPage() {
             </nav>
           </div>
           <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} Flot Chat. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Flotchat. All rights reserved.</p>
             <nav aria-label="Legal">
               <a href="/terms.html">Terms and Conditions</a>
               <a href="/privacy.html">Privacy Policy</a>

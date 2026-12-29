@@ -11,13 +11,13 @@ const forceOverwrite = args.includes("--force") && !isPostinstall;
 
 if (args.includes("--help") || args.includes("-h")) {
   console.log(`
-Embidly CLI - Scaffold the Embidly floating AI chat widget
+Flotchat CLI - Set up a floating AI chat widget
 
 Usage:
-  npx embidly [options]
+  npx flotchat [options]
 
 Options:
-  --force    Overwrite existing EmbidlyChat and embidlyContext files
+  --force    Overwrite existing Flotchat and flotchatContext files
   --help     Show this help message
 `);
   process.exit(0);
@@ -179,7 +179,7 @@ function getEnvTemplate(framework) {
         ? "REACT_APP_"
         : "NEXT_PUBLIC_";
 
-  return `# Embidly AI ChatBot
+  return `# Flotchat AI ChatBot
 # Uncomment ONE key below for client-side testing.
 # For production websites, prefer proxying requests via <ChatBot endpoint="/api/chat" />
 # so your API key stays private on your server.
@@ -195,20 +195,20 @@ function getComponentTemplate(framework, useTypeScript) {
   const envSnippet = getEnvReaderSnippet(framework, useTypeScript);
 
   return `${directive}import { useState } from "react";
-import { ChatBot } from "embidly";
-import "embidly/style.css";
-import myBusinessContext from "../data/embidlyContext";
+import { ChatBot } from "flotchat";
+import "flotchat/style.css";
+import myBusinessContext from "../data/flotchatContext";
 
 ${envSnippet}
 
 /**
- * EmbidlyChat - Floating AI assistant widget.
- * Render <EmbidlyChat /> once in your root layout (e.g. App.tsx, layout.tsx, or page.tsx).
+ * Flotchat - Floating AI assistant widget.
+ * Render <Flotchat /> once in your root layout (e.g. App.tsx, layout.tsx, or page.tsx).
  *
  * Production tip: Instead of exposing an API key in the browser, pass
  * endpoint="/api/chat" to proxy requests through your own backend.
  */
-export default function EmbidlyChat() {
+export default function Flotchat() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -236,10 +236,10 @@ export default function EmbidlyChat() {
 
 function getContextTemplate() {
   return `/**
- * Embidly Business Knowledge & Context
+ * Flotchat Business Knowledge & Context
  *
  * Update the template below with real details about your website or product.
- * Embidly sends this text as the system prompt so answers stay grounded.
+ * Flotchat sends this text as the system prompt so answers stay grounded.
  */
 
 const myBusinessContext = \`
@@ -298,13 +298,13 @@ function run() {
   fs.mkdirSync(dataDir, { recursive: true });
 
   console.log("\n========================================================");
-  console.log("  Embidly - Floating AI Chat Widget Setup");
+  console.log("  Flotchat - Floating AI Chat Widget Setup");
   console.log(
     `  Detected: ${framework} | ${useTypeScript ? "TypeScript" : "JavaScript"} | ${path.relative(cwd, baseDir) || "."}`
   );
   console.log("========================================================\n");
 
-  const chatComponentPath = path.join(componentsDir, `EmbidlyChat.${compExt}`);
+  const chatComponentPath = path.join(componentsDir, `Flotchat.${compExt}`);
   if (!fs.existsSync(chatComponentPath) || forceOverwrite) {
     fs.writeFileSync(
       chatComponentPath,
@@ -318,7 +318,7 @@ function run() {
     console.log("        -> " + path.relative(cwd, chatComponentPath));
   }
 
-  const contextPath = path.join(dataDir, `embidlyContext.${dataExt}`);
+  const contextPath = path.join(dataDir, `flotchatContext.${dataExt}`);
   if (!fs.existsSync(contextPath) || forceOverwrite) {
     fs.writeFileSync(contextPath, getContextTemplate(), "utf8");
     console.log("  [2/3] Created business context file:");
@@ -346,15 +346,15 @@ function run() {
     console.log(`        -> Add ${envPrefix}GEMINI_API_KEY (or MISTRAL / OPENAI)`);
   }
 
-  const importPath =
-    baseDir === cwd
-      ? "./components/EmbidlyChat"
-      : "./src/components/EmbidlyChat";
+  const isNext = framework === "next";
+  const entry = isNext ? "app/layout" : "App";
+  const entryPath = path.relative(cwd, path.join(baseDir, `${entry}.${compExt}`));
+  const importPath = isNext ? "../components/Flotchat" : "./components/Flotchat";
 
   console.log("\n--------------------------------------------------------");
   console.log("Next steps:");
-  console.log(`  1. Import the widget: import EmbidlyChat from "${importPath}";`);
-  console.log("  2. Render <EmbidlyChat /> in your App or root layout.");
+  console.log(`  1. In ${entryPath}, add: import Flotchat from "${importPath}";`);
+  console.log("  2. Render <Flotchat /> once in your app or root layout.");
   console.log(`  3. Add your API key in .env.local (or pass endpoint="/api/chat").`);
   console.log("--------------------------------------------------------\n");
 }
@@ -364,13 +364,13 @@ try {
 } catch (err) {
   if (isPostinstall) {
     console.warn(
-      "[embidly] Postinstall scaffolding skipped:",
+      "[flotchat] Postinstall scaffolding skipped:",
       err instanceof Error ? err.message : String(err)
     );
     process.exit(0);
   }
   console.error(
-    "[embidly] Setup failed:",
+    "[flotchat] Setup failed:",
     err instanceof Error ? err.message : String(err)
   );
   process.exit(1);

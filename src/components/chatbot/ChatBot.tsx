@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import ChatBotUI from "./ChatBotUI";
 import type { Message } from "../../types/types";
-import { embidlyContext as defaultContext } from "../../data/embidlyContext";
+import { flotchatContext as defaultContext } from "../../data/flotchatContext";
 
 export interface ChatBotProps {
   /** Optional API key for Mistral, Gemini, or OpenAI */
@@ -30,7 +30,7 @@ export interface ChatBotProps {
   suggestions?: string[];
   /** Whether to show the branding footer under chat input (defaults to true) */
   showBranding?: boolean;
-  /** Custom branding text (defaults to 'Powered by Embidly') */
+  /** Custom branding text (defaults to 'Powered by Flotchat') */
   brandingText?: string;
   /** Floating trigger position */
   position?: "bottom-right" | "bottom-left";
@@ -105,7 +105,7 @@ export default function ChatBot({
   triggerIcon,
   suggestions,
   showBranding = true,
-  brandingText = "Powered by Embidly",
+  brandingText = "Powered by Flotchat",
   position = "bottom-right",
   theme = "light",
   isOpen: controlledIsOpen,
@@ -500,7 +500,7 @@ export default function ChatBot({
       try {
         await callCustomEndpoint(endpoint, textToSend, historySnapshot, streamId);
       } catch (error) {
-        console.error("Embidly endpoint error:", error);
+        console.error("Flotchat endpoint error:", error);
         setConversation((prev) => {
           const filtered = prev.filter((m) => m.id !== streamId);
           return [

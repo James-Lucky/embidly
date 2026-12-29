@@ -7,8 +7,7 @@ const schema = {
   "@graph": [
     {
       "@type": "SoftwareSourceCode",
-      name: "Flot Chat",
-      alternateName: "embidly",
+      name: "Flotchat",
       description: "A floating AI chat widget for React websites with custom endpoints and streaming replies.",
       programmingLanguage: "TypeScript",
       runtimePlatform: "React 18 or 19",

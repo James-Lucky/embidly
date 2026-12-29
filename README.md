@@ -1,4 +1,4 @@
-# Embidly
+# Flotchat
 
 Drop-in floating AI chat widget for React, Vite, Next.js, and Create React App. Connect directly to **Mistral AI**, **Google Gemini**, or **OpenAI** during prototyping, or proxy securely through your own backend endpoint in production.
 
@@ -13,25 +13,25 @@ Drop-in floating AI chat widget for React, Vite, Next.js, and Create React App. 
 ## Install
 
 ```bash
-npm install embidly
+npm install flotchat
 ```
 
 Or run the interactive scaffolder anytime:
 
 ```bash
-npx embidly
+npx flotchat
 ```
 
 Use `--force` to overwrite previously scaffolded files:
 
 ```bash
-npx embidly --force
+npx flotchat --force
 ```
 
 The CLI detects your framework (**Next.js**, **Vite**, or **Create React App**), TypeScript vs. JavaScript, and whether your project uses a `src/` folder. It safely creates:
 
-1. `components/EmbidlyChat.(tsx|jsx)` — wrapper around `<ChatBot />`
-2. `data/embidlyContext.(ts|js)` — business knowledge & prompt template
+1. `components/Flotchat.(tsx|jsx)` — wrapper around `<ChatBot />`
+2. `data/flotchatContext.(ts|js)` — business knowledge & prompt template
 3. `.env.local` — commented API key template (only if no `.env` or `.env.local` exists)
 
 Existing files are never overwritten unless `--force` is passed.
@@ -51,9 +51,9 @@ VITE_GEMINI_API_KEY=your_gemini_api_key
 ```
 
 ```tsx
-import { ChatBot } from "embidly";
-import "embidly/style.css";
-import myBusinessContext from "./data/embidlyContext";
+import { ChatBot } from "flotchat";
+import "flotchat/style.css";
+import myBusinessContext from "./data/flotchatContext";
 
 export default function App() {
   return (
@@ -86,11 +86,11 @@ NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
 ```tsx
 "use client";
 
-import { ChatBot } from "embidly";
-import "embidly/style.css";
-import myBusinessContext from "../data/embidlyContext";
+import { ChatBot } from "flotchat";
+import "flotchat/style.css";
+import myBusinessContext from "../data/flotchatContext";
 
-export default function EmbidlyChat() {
+export default function Flotchat() {
   return (
     <ChatBot
       apiKey={process.env.NEXT_PUBLIC_GEMINI_API_KEY}
@@ -104,11 +104,11 @@ export default function EmbidlyChat() {
 
 ### Option 3: Backend Proxy Endpoint (Recommended for Production)
 
-Keep your API key private on your server by pointing Embidly at your own `POST` route:
+Keep your API key private on your server by pointing Flotchat at your own `POST` route:
 
 ```tsx
-import { ChatBot } from "embidly";
-import "embidly/style.css";
+import { ChatBot } from "flotchat";
+import "flotchat/style.css";
 
 export default function SupportWidget() {
   return (
@@ -121,7 +121,7 @@ export default function SupportWidget() {
 }
 ```
 
-Embidly sends:
+Flotchat sends:
 
 ```json
 {
@@ -139,8 +139,8 @@ Your endpoint may respond with either:
 Default import is also supported:
 
 ```tsx
-import ChatBot from "embidly";
-import "embidly/style.css";
+import ChatBot from "flotchat";
+import "flotchat/style.css";
 ```
 
 ---
@@ -152,19 +152,19 @@ import "embidly/style.css";
 | `apiKey` | `string` | `undefined` | API key for Mistral, Gemini, or OpenAI (auto-detected by prefix when `provider="auto"`). |
 | `endpoint` | `string` | `undefined` | Optional backend `POST` URL (JSON or SSE). Takes precedence over `apiKey`. |
 | `provider` | `"auto" \| "mistral" \| "gemini" \| "openai"` | `"auto"` | Explicitly choose the AI provider. |
-| `context` | `string` | Default Embidly context | System prompt containing your business knowledge and guardrails. |
+| `context` | `string` | Default Flotchat context | System prompt containing your business knowledge and guardrails. |
 | `title` | `string` | `"Support AI"` | Header title text. |
 | `subtitle` | `string` | `"Online & ready to help"` | Header subtitle text. |
 | `greeting` | `string` | Welcome text | First assistant message shown when chat opens. |
 | `placeholder` | `string` | `"Ask anything..."` | Input field placeholder. |
 | `logo` | `string` | `undefined` | Image URL or data URI used for both trigger button and header avatar. |
-| `avatar` | `ReactNode \| string` | Flot Chat message icon | Custom header avatar (image URL, text badge, or JSX). |
-| `triggerIcon` | `ReactNode \| string` | Flot Chat message icon | Custom floating trigger icon. |
+| `avatar` | `ReactNode \| string` | Flotchat message icon | Custom header avatar (image URL, text badge, or JSX). |
+| `triggerIcon` | `ReactNode \| string` | Flotchat message icon | Custom floating trigger icon. |
 | `suggestions` | `string[]` | Default chips | Quick prompt buttons displayed before the first exchange. |
 | `position` | `"bottom-right" \| "bottom-left"` | `"bottom-right"` | Corner where the floating widget sits. |
 | `theme` | `"light" \| "dark"` | `"light"` | Light or dark visual theme. |
 | `showBranding` | `boolean` | `true` | Toggle the footer attribution line. |
-| `brandingText` | `string` | `"Powered by Embidly"` | Custom footer attribution text. |
+| `brandingText` | `string` | `"Powered by Flotchat"` | Custom footer attribution text. |
 | `isOpen` | `boolean` | Uncontrolled | Controlled open state. |
 | `setIsOpen` | `(open: boolean) => void` | Uncontrolled | Handler for controlled open state. |
 

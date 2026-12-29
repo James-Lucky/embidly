@@ -243,7 +243,7 @@
   .examples .copy svg { display: none; }
 }
 
-/* Landing demo overrides stay out of the embidly package. */
+/* Landing demo overrides stay out of the flotchat package. */
 .playground { background: #f2ecf7; }
 .playground .split { grid-template-columns: 1fr 1fr; }
 .play-controls > p { color: var(--muted); font-size: 18px; margin: 14px 0 32px; max-width: 42ch; }

@@ -25,7 +25,7 @@ export default function ArchitectureSection() {
       </div>
       <div className="showcase" id="diagram">
         <div className="pipeline" role="img"
-          aria-label="A visitor sends a message through Flot Chat to your server at POST /api/chat.">
+          aria-label="A visitor sends a message through Flotchat to your server at POST /api/chat.">
           <div className="node">
             <span><Icon name="visitor" size={30} /></span>
             Visitor
@@ -33,7 +33,7 @@ export default function ArchitectureSection() {
           <div className="wire" />
           <div className="node flot-node">
             <span><FlotMark /></span>
-            Flot Chat
+            Flotchat
           </div>
           <div className="wire" />
           <div className="node">

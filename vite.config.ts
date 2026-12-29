@@ -13,8 +13,8 @@ export default defineConfig(({ mode }) => {
         emptyOutDir: true,
         lib: {
           entry: path.resolve(import.meta.dirname, 'src/lib.ts'),
-          name: 'Embidly',
-          fileName: (format) => (format === 'es' ? 'embidly.js' : 'embidly.umd.cjs'),
+          name: 'Flotchat',
+          fileName: (format) => (format === 'es' ? 'flotchat.js' : 'flotchat.umd.cjs'),
           formats: ['es', 'cjs'],
         },
         rollupOptions: {

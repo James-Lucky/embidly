@@ -1,18 +1,20 @@
-export const GITHUB_URL = "https://github.com/James-Lucky/embidly";
+import { repository } from "../../../package.json";
+
+export const GITHUB_URL = repository.url.replace(/^git\+/, "").replace(/\.git$/, "");
 export const GITHUB_ISSUES_URL = GITHUB_URL + "/issues";
-export const NPM_URL = "https://www.npmjs.com/package/embidly";
+export const NPM_URL = "https://www.npmjs.com/package/flotchat";
 export const AUTHOR_URL = "https://luckya.vercel.app/";
 export const DOCS_URL = GITHUB_URL + "#readme";
-export const INSTALL = "npm install embidly";
+export const INSTALL = "npm install flotchat";
 
 export const FAQ_ITEMS = [
   {
-    question: "What’s the difference between Flot Chat and embidly?",
-    answer: "Flot Chat is the floating AI chat widget you see here. Embidly is the package you install from npm to add it to your React app.",
+    question: "What is Flotchat and how do I install it?",
+    answer: "Flotchat is a floating AI chat widget for React websites. Run npm install flotchat in your project folder, then connect the widget to your chat API.",
   },
   {
     question: "Which frameworks can I use?",
-    answer: "The widget works with React 18 and 19. The optional npx embidly setup command creates starter files for Vite, Next.js and Create React App in JavaScript or TypeScript.",
+    answer: "The widget works with React 18 and 19. The optional npx flotchat setup command creates starter files for Vite, Next.js and Create React App in JavaScript or TypeScript.",
   },
   {
     question: "How do I connect my own API?",

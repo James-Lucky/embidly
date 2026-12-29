@@ -86,7 +86,7 @@ export function PixelNodesIcon({ size = 28, className = "" }: PixelIconProps) {
 }
 
 /** Crisp geometric rosette emblem inspired by woven editorial logos */
-export function EmbidlyRosette({
+export function FlotchatRosette({
   size = 24,
   color = "currentColor",
   className = "",

@@ -1,16 +1,16 @@
 {
-  "name": "embidly",
+  "name": "flotchat",
   "version": "1.1.4",
   "type": "module",
-  "description": "Drop-in WhatsApp-style floating AI ChatBot for websites powered by Google Gemini",
-  "main": "./dist-lib/embidly.umd.cjs",
-  "module": "./dist-lib/embidly.js",
+  "description": "Flotchat is a customizable floating React chat widget for your own API, Gemini, OpenAI or Mistral.",
+  "main": "./dist-lib/flotchat.umd.cjs",
+  "module": "./dist-lib/flotchat.js",
   "types": "./dist-lib/lib.d.ts",
   "sideEffects": [
     "**/*.css"
   ],
   "bin": {
-    "embidly": "./bin/cli.js"
+    "flotchat": "./bin/cli.js"
   },
   "files": [
     "dist-lib",
@@ -20,8 +20,8 @@
   "exports": {
     ".": {
       "types": "./dist-lib/lib.d.ts",
-      "import": "./dist-lib/embidly.js",
-      "require": "./dist-lib/embidly.umd.cjs"
+      "import": "./dist-lib/flotchat.js",
+      "require": "./dist-lib/flotchat.umd.cjs"
     },
     "./style.css": "./dist-lib/style.css",
     "./dist/style.css": "./dist-lib/style.css",

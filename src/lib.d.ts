@@ -33,7 +33,7 @@ export interface ChatBotProps {
   suggestions?: string[];
   /** Whether to show the branding footer under chat input (defaults to true) */
   showBranding?: boolean;
-  /** Custom branding text (defaults to 'Powered by Embidly') */
+  /** Custom branding text (defaults to 'Powered by Flotchat') */
   brandingText?: string;
   /** Floating trigger position */
   position?: "bottom-right" | "bottom-left";
@@ -71,6 +71,6 @@ export interface ChatBotUIProps {
 
 export declare const ChatBot: React.FC<ChatBotProps>;
 export declare const ChatBotUI: React.FC<ChatBotUIProps>;
-export declare const embidlyContext: string;
-export declare const defaultEmbidlyContext: string;
+export declare const flotchatContext: string;
+export declare const defaultFlotchatContext: string;
 export default ChatBot;

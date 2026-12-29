@@ -22,16 +22,16 @@ export default function SetupVideo() {
         controls={started}
         playsInline
         preload="none"
-        poster="/setup-poster.webp"
-        src="/flot-chat-setup.mp4"
-        aria-label="Install embidly in a Vite React project and connect a chat endpoint with a sample response"
+        poster="/setup-poster.webp?v=2"
+        src="/flot-chat-setup.mp4?v=2"
+        aria-label="Install flotchat in a Vite React project and connect a chat endpoint with a sample response"
         onEnded={() => setStarted(false)}
         onError={() => setFailed(true)}
       >
-        <track kind="captions" src="/flot-chat-setup.vtt" srcLang="en" label="English" />
+        <track kind="captions" src="/flot-chat-setup.vtt?v=2" srcLang="en" label="English" />
       </video>
       {failed ? (
-        <a className="video-play" href="/flot-chat-setup.mp4"><span>Open the setup video</span></a>
+        <a className="video-play" href="/flot-chat-setup.mp4?v=2"><span>Open the setup video</span></a>
       ) : !started && (
         <button className="video-play" type="button" onClick={play} aria-label="Play the 39-second setup video">
           <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">

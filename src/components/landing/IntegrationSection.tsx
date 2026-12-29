@@ -10,18 +10,18 @@ const frameworks = {
   "Create React App": "process.env.REACT_APP_CHAT_ENDPOINT",
 };
 
-const reactApp = `import EmbidlyChat from "./components/EmbidlyChat";
+const reactApp = `import Flotchat from "./components/Flotchat";
 
 export default function App() {
   return (
     <>
       {/* Your existing page */}
-      <EmbidlyChat />
+      <Flotchat />
     </>
   );
 }`;
 
-const nextLayout = `import EmbidlyChat from "../components/EmbidlyChat";
+const nextLayout = `import Flotchat from "../components/Flotchat";
 
 export default function RootLayout({
   children,
@@ -30,7 +30,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
-        <EmbidlyChat />
+        <Flotchat />
       </body>
     </html>
   );
@@ -43,11 +43,11 @@ export default function IntegrationSection() {
   const isNext = framework === "Next.js";
   const sourceDir = isNext ? "" : "src/";
   const startCommand = framework === "Create React App" ? "npm start" : "npm run dev";
-  const snippet = `${isNext ? '"use client";\n\n' : ""}import { ChatBot } from "embidly";
-import "embidly/style.css";
-import myBusinessContext from "../data/embidlyContext";
+  const snippet = `${isNext ? '"use client";\n\n' : ""}import { ChatBot } from "flotchat";
+import "flotchat/style.css";
+import myBusinessContext from "../data/flotchatContext";
 
-export default function EmbidlyChat() {
+export default function Flotchat() {
   return (
     <ChatBot
       endpoint={${endpoint}}
@@ -61,10 +61,10 @@ export default function EmbidlyChat() {
       <SetupVideo />
       <div className="integration-code" id="setup-guide">
         <div className="setup-intro">
-          <h2>Set up Flot Chat</h2>
+          <h2>Set up Flotchat</h2>
           <p>
             Run <code>{INSTALL}</code> in your project folder. If the starter files
-            don’t appear, run <code>npx embidly</code>. Choose your framework to see the TypeScript examples.
+            don’t appear, run <code>npx flotchat</code>. Choose your framework to see the TypeScript examples.
           </p>
         </div>
         <div className="switcher" role="group" aria-label="Choose a framework">
@@ -88,7 +88,7 @@ export default function EmbidlyChat() {
               Replace the course example with public details like pricing or opening hours.
               The widget sends these details to your server as <code>context</code>.
             </p>
-            <CodeBlock title={`${sourceDir}data/embidlyContext.ts`} code={'export default "Our design course runs for six weeks.";'} />
+            <CodeBlock title={`${sourceDir}data/flotchatContext.ts`} code={'export default "Our design course runs for six weeks.";'} />
           </li>
           <li>
             <h3>Configure the widget</h3>
@@ -98,14 +98,14 @@ export default function EmbidlyChat() {
                 ? <>Keep <code>"use client"</code> at the top so the chat runs in the browser.</>
                 : <>{framework} reads the URL from <code>{framework === "Vite" ? "import.meta.env" : "process.env"}</code>.</>}
             </p>
-            <CodeBlock title={`${sourceDir}components/EmbidlyChat.tsx`} code={snippet} />
+            <CodeBlock title={`${sourceDir}components/Flotchat.tsx`} code={snippet} />
           </li>
           <li>
             <h3>{isNext ? "Add chat to the root layout" : "Add chat to your app"}</h3>
             <p>
               {isNext
-                ? <>Place <code>&lt;EmbidlyChat /&gt;</code> after <code>{"{children}"}</code> in the App Router layout. If you use <code>src/</code>, keep the layout, component and data files there.</>
-                : <>Import the widget into your existing app. Render <code>&lt;EmbidlyChat /&gt;</code> once alongside your page content to show the floating button.</>}
+                ? <>Place <code>&lt;Flotchat /&gt;</code> after <code>{"{children}"}</code> in the App Router layout. If you use <code>src/</code>, keep the layout, component and data files there.</>
+                : <>Import the widget into your existing app. Render <code>&lt;Flotchat /&gt;</code> once alongside your page content to show the floating button.</>}
             </p>
             <CodeBlock title={isNext ? "app/layout.tsx" : "src/App.tsx"} code={isNext ? nextLayout : reactApp} />
           </li>

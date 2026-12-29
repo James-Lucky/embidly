@@ -5,9 +5,9 @@ npm run build
 Yeh command automatically:
 
 Saare TypeScript types check karega (tsc -b).
-Library bundle create karega (dist/embidly.js aur dist/embidly.umd.cjs).
-Saare CSS styles compile karega (dist/style.css).
-Type definitions update karega (dist/lib.d.ts).
+Library bundle create karega (dist-lib/flotchat.js aur dist-lib/flotchat.umd.cjs).
+Saare CSS styles compile karega (dist-lib/style.css).
+Type definitions update karega (dist-lib/lib.d.ts).
 📦 Agar Changes ko NPM par Publish karna ho:
 Step 1: Version badhayein:
 

@@ -29,13 +29,13 @@ export interface ChatBotUIProps {
   placeholder?: string;
   /** Whether to show the branding below input (defaults to true) */
   showBranding?: boolean;
-  /** Custom branding text (defaults to 'Powered by Embidly') */
+  /** Custom branding text (defaults to 'Powered by Flotchat') */
   brandingText?: string;
 }
 
 const DEFAULT_SUGGESTIONS = [
   "How do I add you via npm?",
-  "What is Embidly?",
+  "What is Flotchat?",
   "Show me an example React integration",
 ];
 
@@ -140,7 +140,7 @@ const ChatBotUI: React.FC<ChatBotUIProps> = ({
   isLoading,
   handleSend,
   messagesEndRef,
-  title = "Embidly Assistant",
+  title = "Flotchat Assistant",
   subtitle = "Ready to explore & create",
   suggestions = DEFAULT_SUGGESTIONS,
   position = "bottom-right",
@@ -151,7 +151,7 @@ const ChatBotUI: React.FC<ChatBotUIProps> = ({
   triggerIcon,
   placeholder = "Ask anything...",
   showBranding = true,
-  brandingText = "Powered by Embidly",
+  brandingText = "Powered by Flotchat",
 }) => {
   const isLeft = position === "bottom-left";
   const isDark = theme === "dark";

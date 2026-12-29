@@ -2,7 +2,7 @@ import express, { Request, Response } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
-import embidlyContext from "./src/data/embidlyContext";
+import flotchatContext from "./src/data/flotchatContext";
 
 dotenv.config();
 
@@ -23,7 +23,7 @@ const ai = new GoogleGenAI({
 
 app.get("/", (_req: Request, res: Response) => {
   res.json({
-    message: "Embidly API is running",
+    message: "Flotchat API is running",
   });
 });
 
@@ -86,7 +86,7 @@ app.post("/api/chat", async (req: Request, res: Response) => {
       model: "gemini-3.8-flash",
       contents,
       config: {
-        systemInstruction: embidlyContext,
+        systemInstruction: flotchatContext,
         maxOutputTokens: 700,
       },
     });
